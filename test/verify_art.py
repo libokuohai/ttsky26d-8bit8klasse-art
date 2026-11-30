@@ -23,9 +23,11 @@ MACRO = Path("macros") / CELL
 PNG = Path("docs/preview.png")
 MET4 = (71, 20)
 BOUNDARY = (235, 4)
+TITLE = "8-Bit für die 8. Klasse"
+PIXEL_COUNT = 229
 # Digest of the lower-left corners in the approved lettering, sorted and
 # encoded in nanometres as pairs of signed big-endian 32-bit integers.
-LETTERING_SHA256 = "c1f35d3041a638db7c67f5c23b794c62bce6b745a50905b994d0889155eb05c6"
+LETTERING_SHA256 = "15e41d60676fc7af137a6f9f30f96ffe13db32f9aee364ffb3eb675c55ed46fb"
 
 
 def require(condition, message):
@@ -70,7 +72,8 @@ def check_macro():
             and border[0].area() == 140 * 92, "Expected a 140 × 92 µm placement boundary")
     metal = cell.get_polygons(layer=MET4[0], datatype=MET4[1])
     pixels = pixel_origins(metal)
-    require(len(pixels) == len(metal) == 225 and len(cell.polygons) == 226, "Expected 225 met4 squares and one boundary")
+    require(len(pixels) == len(metal) == PIXEL_COUNT and len(cell.polygons) == PIXEL_COUNT + 1,
+            f"Expected {PIXEL_COUNT} met4 squares and one boundary")
     positions = b"".join(struct.pack(">ii", x, y) for x, y in sorted(pixels))
     require(hashlib.sha256(positions).hexdigest() == LETTERING_SHA256, "Metal differs from the approved inscription")
 
@@ -88,7 +91,7 @@ def check_macro():
 def check_previews(pixels):
     svg = ElementTree.parse(ROOT / "preview.svg").getroot()
     ns = {"s": "http://www.w3.org/2000/svg"}
-    require(svg.findtext("s:title", namespaces=ns) == "8-bit für die 8. Klasse", "Unexpected SVG title")
+    require(svg.findtext("s:title", namespaces=ns) == TITLE, "Unexpected SVG title")
     group = svg.find("s:g", ns)
     require(group is not None and group.get("transform") == "translate(0 92) scale(1 -1)", "Unexpected SVG orientation")
     svg_pixels = set()
@@ -109,6 +112,7 @@ def check_previews(pixels):
 
 def check_placement():
     project = yaml.safe_load((ROOT / "info.yaml").read_text())["project"]
+    require(project["title"] == TITLE, "Unexpected datasheet title")
     require(project["top_module"] == f"tt_um_{CELL}", "Unexpected project top module")
     config = json.loads((ROOT / "src/config.json").read_text())
     macro = config["MACROS"][CELL]
@@ -140,7 +144,7 @@ def check_tile(path, top_name, placement, pixels):
         area = sum(p.area() for p in difference)
         raise ValueError(f"Inscription differs by {area:.6f} µm² of met4; "
                          f"first difference bounds in µm: {difference[0].bounding_box()}")
-    print(f"Verified 225 inscription pixels and intervening spaces in {path} at ({dx}, {dy}) µm")
+    print(f"Verified {len(pixels)} inscription pixels and intervening spaces in {path} at ({dx}, {dy}) µm")
 
 
 def main():
@@ -151,7 +155,7 @@ def main():
     pixels = check_macro()
     check_previews(pixels)
     top, placement = check_placement()
-    print("Verified regeneration, 225 met4 pixels, LEF, previews and placement configuration")
+    print(f"Verified regeneration, {len(pixels)} met4 pixels, LEF, previews and placement configuration")
     if args.tile_gds:
         check_tile(args.tile_gds, top, placement, pixels)
 

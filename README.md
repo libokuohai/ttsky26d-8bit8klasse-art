@@ -1,11 +1,11 @@
-# 8-bit für die 8. Klasse
+# 8-Bit für die 8. Klasse
 
 A silicon inscription by Aaron Libokuohai Bovensiepen for one Tiny Tapeout
 SKY26d tile. The German title means “8-bit for the eighth grade.” The letters
-are made of 225 squares on the fourth metal layer. The hyphen in `8-bit`,
+are made of 229 squares on the fourth metal layer. The hyphen in `8-Bit`,
 the two dots over the `ü`, and the period after the second `8` are all metal.
 
-![Layout preview of the three lines “8-bit”, “für die” and “8. Klasse”](docs/preview.png)
+![Layout preview of the three lines “8-Bit”, “für die” and “8. Klasse”](docs/preview.png)
 
 ## Inspect the layout
 

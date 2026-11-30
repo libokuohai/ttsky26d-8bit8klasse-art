@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 140 92">
-<title>8-bit für die 8. Klasse</title>
+<title>8-Bit für die 8. Klasse</title>
 <desc>Actual met4 polygon geometry. Preview colors are illustrative, not silicon colors.</desc>
 <rect width="140" height="92" fill="#f4f1e8"/>
 <g fill="#25372f" transform="translate(0 92) scale(1 -1)">
@@ -24,13 +24,17 @@
 <rect x="54" y="73" width="2" height="2"/>
 <rect x="56.5" y="73" width="2" height="2"/>
 <rect x="61.5" y="80.5" width="2" height="2"/>
+<rect x="64" y="80.5" width="2" height="2"/>
+<rect x="66.5" y="80.5" width="2" height="2"/>
+<rect x="69" y="80.5" width="2" height="2"/>
 <rect x="61.5" y="78" width="2" height="2"/>
+<rect x="71.5" y="78" width="2" height="2"/>
 <rect x="61.5" y="75.5" width="2" height="2"/>
-<rect x="66.5" y="75.5" width="2" height="2"/>
-<rect x="69" y="75.5" width="2" height="2"/>
+<rect x="71.5" y="75.5" width="2" height="2"/>
 <rect x="61.5" y="73" width="2" height="2"/>
 <rect x="64" y="73" width="2" height="2"/>
-<rect x="71.5" y="73" width="2" height="2"/>
+<rect x="66.5" y="73" width="2" height="2"/>
+<rect x="69" y="73" width="2" height="2"/>
 <rect x="61.5" y="70.5" width="2" height="2"/>
 <rect x="71.5" y="70.5" width="2" height="2"/>
 <rect x="61.5" y="68" width="2" height="2"/>

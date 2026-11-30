@@ -20,8 +20,8 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent
 CELL_NAME = "libokuohai_8bit_8klasse_art"
-INSCRIPTION = "8-bit für die 8. Klasse"
-LINES = ("8-bit", "für die", "8. Klasse")
+LINES = ("8-Bit", "für die", "8. Klasse")
+INSCRIPTION = " ".join(LINES)
 WIDTH, HEIGHT = 140.0, 92.0
 PIXEL, PITCH = 2.0, 2.5
 LINE_STEP = 28.0
@@ -30,11 +30,11 @@ BOUNDARY_LAYER, BOUNDARY_DATATYPE = 235, 4
 DBU_UM = 0.001
 
 # Original, deliberately simple 5-column pixel font. Every glyph has nine rows.
-# Lowercase is preserved. The ü has two physical dot squares in row zero.
+# The ü has two physical dot squares in row zero.
 FONT = {
     "8": ("00000", "01110", "10001", "10001", "01110", "10001", "10001", "01110", "00000"),
     "-": ("000", "000", "000", "000", "111", "000", "000", "000", "000"),
-    "b": ("00000", "10000", "10000", "10110", "11001", "10001", "10001", "11110", "00000"),
+    "B": ("00000", "11110", "10001", "10001", "11110", "10001", "10001", "11110", "00000"),
     "i": ("00000", "00100", "00000", "01100", "00100", "00100", "00100", "01110", "00000"),
     "t": ("00000", "01000", "01000", "11100", "01000", "01000", "01001", "00110", "00000"),
     "f": ("00000", "00110", "01001", "01000", "11100", "01000", "01000", "01000", "00000"),
