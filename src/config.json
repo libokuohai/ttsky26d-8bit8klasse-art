@@ -17,7 +17,14 @@
   "GRT_ALLOW_CONGESTION": 1,
   "FP_IO_HLENGTH": 2,
   "FP_IO_VLENGTH": 2,
-  "FP_PDN_VPITCH": 38.87,
+  "//": "Keep full-width standard-cell rows above and below the artwork.",
+  "FP_MACRO_HORIZONTAL_HALO": 10,
+  "FP_MACRO_VERTICAL_HALO": 0,
+  "//": "Put one full-height met4 power/ground pair in the clear space left of the macro.",
+  "PDN_HORIZONTAL_HALO": 0,
+  "PDN_VERTICAL_HALO": 0,
+  "PDN_VOFFSET": 2,
+  "PDN_VPITCH": 160,
   "RUN_CTS": 0,
   "FP_PDN_MULTILAYER": 0,
   "MAGIC_DEF_LABELS": 0,
@@ -45,8 +52,5 @@
     "libokuohai_8bit_8klasse_art",
     "inscription"
   ],
-  "ERROR_ON_DISCONNECTED_PINS": false,
-  "ERROR_ON_PDN_VIOLATIONS": false,
-  "RUN_PDN": false,
-  "RUN_LVS": false
+  "ERROR_ON_DISCONNECTED_PINS": false
 }
