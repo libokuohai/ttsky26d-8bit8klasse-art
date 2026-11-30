@@ -1,0 +1,2 @@
+# Only needed to regenerate preview.png. GDSII/LEF/SVG generation uses stdlib.
+Pillow>=9.0

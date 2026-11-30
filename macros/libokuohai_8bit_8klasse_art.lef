@@ -1,0 +1,19 @@
+VERSION 5.8 ;
+NAMESCASESENSITIVE ON ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+MACRO libokuohai_8bit_8klasse_art
+  CLASS BLOCK ;
+  FOREIGN libokuohai_8bit_8klasse_art 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 140.000 BY 92.000 ;
+  SYMMETRY X Y ;
+  OBS
+    LAYER met4 ;
+      RECT 0 0 140.000 92.000 ;
+  END
+END libokuohai_8bit_8klasse_art
+END LIBRARY

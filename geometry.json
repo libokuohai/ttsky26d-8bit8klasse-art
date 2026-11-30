@@ -1,0 +1,57 @@
+{
+  "inscription": "8-bit für die 8. Klasse",
+  "cell_name": "libokuohai_8bit_8klasse_art",
+  "macro_size_um": [
+    140.0,
+    92.0
+  ],
+  "proposed_tile_placement_um": [
+    10,
+    10
+  ],
+  "metal_layer_datatype": [
+    71,
+    20
+  ],
+  "boundary_layer_datatype": [
+    235,
+    4
+  ],
+  "pixel_size_um": 2.0,
+  "pixel_pitch_um": 2.5,
+  "minimum_pixel_gap_um": 0.5,
+  "metal_rectangles": 225,
+  "metal_area_um2": 900.0,
+  "macro_metal_coverage_percent": 6.987577639751553,
+  "metal_bounding_box_um": [
+    11.5,
+    9.5,
+    128.5,
+    82.5
+  ],
+  "gds_sha256": "1a092a90e27073821fc4059b08405baa2a125b121165187f05a6c670ad009d7a",
+  "lines": [
+    {
+      "text": "8-bit",
+      "left_um": 36.5,
+      "width_um": 67.0,
+      "top_um": 85.0,
+      "metal_rectangles": 56
+    },
+    {
+      "text": "für die",
+      "left_um": 21.5,
+      "width_um": 97.0,
+      "top_um": 57.0,
+      "metal_rectangles": 73
+    },
+    {
+      "text": "8. Klasse",
+      "left_um": 11.5,
+      "width_um": 117.0,
+      "top_um": 29.0,
+      "metal_rectangles": 96
+    }
+  ],
+  "validation_scope": "Local rectangular geometry checks only. No PDK DRC, density signoff, full-tile hardening, LVS or shuttle precheck has been run."
+}
