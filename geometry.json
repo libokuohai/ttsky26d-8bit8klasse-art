@@ -52,6 +52,5 @@
       "top_um": 29.0,
       "metal_rectangles": 96
     }
-  ],
-  "validation_scope": "Local rectangular geometry checks only. No PDK DRC, density signoff, full-tile hardening, LVS or shuttle precheck has been run."
+  ]
 }

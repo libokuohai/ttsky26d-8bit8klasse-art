@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Aaron Libokuohai Bovensiepen
+# SPDX-License-Identifier: Apache-2.0
 """Generate the exact inscription as physical SKY130 met4 polygons.
 
 GDSII, LEF and SVG use only Python's standard library. The PNG preview needs
@@ -199,7 +201,9 @@ def main():
     write_gds(gds_path, rectangles)
     write_lef(macro_dir / f"{CELL_NAME}.lef")
     write_svg(ROOT / "preview.svg", rectangles)
-    write_png(ROOT / "preview.png", rectangles)
+    docs_dir = ROOT / "docs"
+    docs_dir.mkdir(exist_ok=True)
+    write_png(docs_dir / "preview.png", rectangles)
     manifest = {
         "inscription": INSCRIPTION, "cell_name": CELL_NAME,
         "macro_size_um": [WIDTH, HEIGHT], "proposed_tile_placement_um": [10, 10],
@@ -213,7 +217,6 @@ def main():
                                   max(r[2] for r in rectangles), max(r[3] for r in rectangles)],
         "gds_sha256": hashlib.sha256(gds_path.read_bytes()).hexdigest(),
         "lines": line_info,
-        "validation_scope": "Local rectangular geometry checks only. No PDK DRC, density signoff, full-tile hardening, LVS or shuttle precheck has been run."
     }
     (ROOT / "geometry.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, ensure_ascii=False, indent=2))

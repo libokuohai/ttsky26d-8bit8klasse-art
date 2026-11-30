@@ -9,3 +9,6 @@ src/user_config.json
 src/config_merged.json
 __pycache__/
 *.pyc
+/tt/
+/.venv/
+*.sync-conflict-*

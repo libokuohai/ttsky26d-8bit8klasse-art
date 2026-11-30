@@ -1,99 +1,66 @@
 # 8-bit für die 8. Klasse
 
-A Tiny Tapeout SKY26d **starter project** for a physical silicon inscription.
-The complete GDS macro and previews are included. This is not yet a hardened
-or signoff-verified full-tile submission.
+A silicon inscription by Aaron Libokuohai Bovensiepen for one Tiny Tapeout
+SKY26d tile. The German title means “8-bit for the eighth grade.” The letters
+are made of 225 squares on the fourth metal layer. The hyphen in `8-bit`,
+the two dots over the `ü`, and the period after the second `8` are all metal.
 
-![Actual inscription polygons](preview.png)
+![Layout preview of the three lines “8-bit”, “für die” and “8. Klasse”](docs/preview.png)
 
-The three lines preserve the exact text, lowercase letters, hyphen, full stop
-and `ü`. The preview shows the actual met4 rectangle geometry. Its colors are
-illustrative; they are not a prediction of the fabricated chip's appearance.
+## Inspect the layout
 
-## Contents
+Open the macro in KLayout and display GDS layer 71, datatype 20
+(`met4.drawing`) to read the inscription. Layer 235, datatype 4 shows the
+140 × 92 µm placement boundary. Each metal square measures 2 × 2 µm on a
+2.5 µm grid, leaving 0.5 µm between adjacent pixels. [GDS macro](macros/libokuohai_8bit_8klasse_art.gds) · [SVG preview](preview.svg)
 
-| File | Purpose |
-| --- | --- |
-| `generate_art.py` | Deterministic generator with an original pixel font and local geometry checks |
-| `macros/libokuohai_8bit_8klasse_art.gds` | Fabrication geometry for the art macro, not a complete tile GDS |
-| `macros/libokuohai_8bit_8klasse_art.lef` | Matching macro footprint and metal-4 routing obstruction |
-| `preview.svg`, `preview.png` | Previews drawn from precisely the same rectangles |
-| `geometry.json` | Dimensions, counts, bounding box and GDS checksum |
-| `src/project.v` | Retained art macro and an inactive standard Tiny Tapeout wrapper |
-| `src/config.json` | Current SKY template configuration with art-only settings |
-| `info.yaml`, `docs/info.md` | Tiny Tapeout project metadata and project documentation |
+The matching LEF blocks metal-4 routing across the macro footprint. The Verilog wrapper
+retains one instance named `inscription`. Its configured lower-left corner
+is at (10, 10) µm in the tile, in orientation N. The wrapper drives the
+dedicated outputs low and leaves the bidirectional pins in high impedance.
+[LEF macro](macros/libokuohai_8bit_8klasse_art.lef) · [Placement configuration](src/config.json) · [Datasheet](docs/info.md)
 
-## Geometry
+## Reproduce the artwork
 
-- **Macro:** 140 × 92 µm; proposed tile placement: (10, 10) µm, orientation N.
-- **Art:** GDS layer 71, datatype 20 (`met4.drawing`).
-- **Placement boundary:** GDS layer 235, datatype 4 (`prBoundary`).
-- **Pixel:** 2 × 2 µm; pitch 2.5 µm; minimum separation 0.5 µm.
-- **Units:** 1 µm user units and 1 nm database precision.
-- **No text-label dependence:** every visible mark is a manufactured-layer
-  polygon. The GDS contains no TEXT elements.
-
-The separate pixels deliberately avoid diagonal corner contacts, delicate
-outlines and large solid metal shapes. The generator's assertions verify
-these simple geometric properties. They do not evaluate the full SKY130 rule
-deck or satisfy density signoff. Final fill and power distribution can also
-affect appearance.
-
-## Regenerate
+Run these commands from the repository root to render the files again.
+The generator contains the original pixel font and writes the GDSII, LEF,
+previews and geometry manifest from one list of rectangles.
 
 ```sh
-python -m pip install -r requirements.txt
-python generate_art.py
+python3 -m pip install -r requirements.txt
+python3 generate_art.py
 ```
 
-Python's standard library writes the GDSII, LEF and SVG. Pillow writes the
-PNG. Administrative GDS timestamps are fixed so identical source produces
-byte-identical GDS output. The original font is included in the source; no
-external typeface or font license is needed.
+The GDS writer uses fixed timestamps. The manifest records its SHA-256
+digest, rectangle count and bounding box. [Geometry manifest](geometry.json)
 
-For an independent file-format check, install `gdstk` and open the macro:
+## Verify the artwork
 
-```python
-import gdstk
-library = gdstk.read_gds("macros/libokuohai_8bit_8klasse_art.gds")
-cell = library["libokuohai_8bit_8klasse_art"]
-print(library.unit, library.precision, cell.bounding_box())
-print(len(cell.polygons))
+The following check regenerates the assets in a temporary directory and
+reads the GDS back independently. Run it from the repository root.
+
+```sh
+python3 -m pip install -r test/requirements.txt
+python3 test/verify_art.py
 ```
 
-## Before submission
+For a hardened tile, pass the GDSII or OASIS file from the **tt_submission**
+artifact to the same checker. It compares the metal area of the letters and
+the clear space between them against the source, at their final tile coordinates.
 
-Use the current SKY template and SKY26d workflow to harden the entire tile,
-inspect the merged GDS and run the shuttle precheck. Confirm the macro
-placement and any halos against that flow. A 140 × 92 µm footprint fits the
-nominal tile rectangle; this geometric fact does not prove place-and-route
-success. Adjust placement or reduce the macro only if the actual flow needs
-more clearance, then regenerate and inspect again.
+```sh
+python3 test/verify_art.py --tile-gds /path/to/tt_um_libokuohai_8bit_8klasse_art.gds
+```
 
-The macro name, GDS cell, LEF macro and Verilog blackbox all match. The proposed
-placement is in `src/config.json`. The base configuration came from the
-current official SKY Verilog template; the additions follow Tiny Tapeout's
-art-only guide. `RUN_PDN` and `RUN_LVS` are disabled **for this art-only project**
-as documented there, and clock-tree synthesis is disabled because the design
-has no clocked circuitry. Do not copy those exceptions into the functional
-tile. Metal design rules and the shuttle precheck still apply.
+The GDS workflow hardens the tile with the SKY130A process and runs the
+shuttle precheck. RTL and post-route simulations check all 524,288 binary
+input combinations for low dedicated outputs and disabled bidirectional
+drivers. The configuration enables power-grid generation and
+layout-versus-schematic checks. It places the tile’s power and ground rails
+to the left of the art macro. Review the merged layout on layer 71/20
+before selecting the build for submission. [GDS workflow](.github/workflows/gds.yaml) · [Tiny Tapeout silicon-art guide](https://tinytapeout.com/guides/creating-silicon-art/)
 
-No verified full-tile GDS, PDK DRC result, metal-density report, LVS result or
-shuttle approval is included. There is no claimed electrical behavior from
-the art-only physical design.
-
-## Seeing the manufactured artwork
-
-The packaged chip hides the die. Tiny Tapeout also explains that top-level
-power metal and fill obscure the underlying artwork, and documents a
-professional delayering/microscopy route for previous shuttles. Do not assume
-that a basic microscope or package opening alone will produce a clear image,
-or that SKY26d imaging is included. The supplied previews remain inspectable
-regardless of the eventual imaging arrangements.
-
-## References
-
-- [Tiny Tapeout: Creating Silicon Art](https://tinytapeout.com/guides/creating-silicon-art/)
-- [Official SKY Verilog template](https://github.com/TinyTapeout/ttsky-verilog-template)
-- [SKY130 metal rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html)
-- [Cross-stitch art reference](https://github.com/bleeptrack/crossstitching01)
+The preview colors distinguish the metal from the background. On a physical
+die, upper-layer power rails and fill can cover the lettering. Tiny Tapeout
+shows how delayering and microscopy revealed metal art on an earlier SKY130
+shuttle. [Imaging examples](https://tinytapeout.com/guides/creating-silicon-art/#what-the-manufactured-chip-looks-like)

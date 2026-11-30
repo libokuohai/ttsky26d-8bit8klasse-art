@@ -13,8 +13,35 @@ jobs:
         uses: TinyTapeout/tt-gds-action@ttsky26d
         with:
           pdk: sky130A
+      - name: Check the output pins on the submission netlist
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog
+          models=$(jq -r '(.PDK_ROOT + "/" + .PDK + "/libs.ref/" + .STD_CELL_LIBRARY + "/verilog")' tt_submission/resolved.json)
+          iverilog -g2012 -s tb -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM '-DUNIT_DELAY=#1' \
+            -o "$RUNNER_TEMP/art-gl" "$models/primitives.v" "$models/sky130_fd_sc_hd.v" tt_submission/*.v test/tb.v
+          vvp "$RUNNER_TEMP/art-gl"
   precheck:
     needs: gds
     runs-on: ubuntu-24.04
     steps:
       - uses: TinyTapeout/tt-gds-action/precheck@ttsky26d
+
+  artwork:
+    name: Verify submission artwork
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: tt_submission
+          path: build
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r test/requirements.txt
+      - name: Check the delivered GDSII and OASIS layouts
+        run: |
+          python test/verify_art.py --tile-gds build/tt_submission/*.gds
+          python test/verify_art.py --tile-gds build/tt_submission/*.oas

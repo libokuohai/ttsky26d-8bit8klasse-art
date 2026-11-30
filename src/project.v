@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 `default_nettype none
 
 // Geometry is supplied by macros/libokuohai_8bit_8klasse_art.gds and its matching LEF.
