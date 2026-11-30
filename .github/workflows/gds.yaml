@@ -45,3 +45,12 @@ jobs:
         run: |
           python test/verify_art.py --tile-gds build/tt_submission/*.gds
           python test/verify_art.py --tile-gds build/tt_submission/*.oas
+
+  viewer:
+    needs: gds
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: TinyTapeout/tt-gds-action/viewer@ttsky26d
